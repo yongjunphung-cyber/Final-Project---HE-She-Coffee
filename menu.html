@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Menu</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            h1 {color: white;}
+            body {background-image: url(background2.jpg);}
+        </style>
+    </head>
+    <body>
+        <header>
+        <h1>Welcome to He and She Coffee @ UTHM</h1>
+            <nav class="navbar">
+                <ul class="active-2">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="order.html">Order</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li class="indicator"></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="container">
+            <h2>Caffeinated</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="espresso.jpg" alt="Espresso">
+                    <h3>Espresso</h3>
+                    <p>Strong, rich shot of pure coffee.</p>
+                    <select id="espressoType">
+                        <option value="5.5" data-type="Hot">Hot - RM5.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="espressoQty" min="1" value="1">
+                    <button onclick="addWithOption('Espresso','espressoType','espressoQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="americanoImg" src="americano_hot.jpg" alt="Americano">
+                    <h3>Americano</h3>
+                    <p>Espresso mixed with water for a smooth, bold taste.</p>
+                    <select id="americanoType" onchange="changeImage(this, 'americanoImg')">
+                        <option value="5.5" data-type="Hot" data-img="americano_hot.jpg">Hot - RM5.50</option>
+                        <option value="6.5" data-type="Cold" data-img="Americano_cold.jpg">Cold - RM6.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="americanoQty" min="1" value="1">
+                    <button onclick="addWithOption('Americano','americanoType','americanoQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="latteImg" src="hotlatte.jpg" alt="Latte">
+                    <h3>Cafe Latte</h3>
+                    <p>Espresso with creamy steamed milk.</p>
+                    <select id="latteType" onchange="changeImage(this, 'latteImg')">
+                        <option value="7.5" data-type="Hot" data-img="hotlatte.jpg">Hot - RM7.50</option>
+                        <option value="8.5" data-type="Cold" data-img="coldlatte.jpg">Cold - RM8.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="latteQty" min="1" value="1">
+                    <button onclick="addWithOption('Latte','latteType','latteQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="cappuccinoImg" src="hotcappuccino.jpg" alt="Cappuccino">
+                    <h3>Cappuccino</h3>
+                    <p>Espresso with steamed milk and thick foam.</p>
+                    <select id="cappuccinoType" onchange="changeImage(this, 'cappuccinoImg')">
+                        <option value="7.5" data-type="Hot" data-img="hotcappuccino.jpg">Hot - RM7.50</option>
+                        <option value="8.5" data-type="Cold" data-img="coldcappuccino.jpg">Cold - RM8.50</option>
+                        <option value="9" data-type="Blend" data-img="blendcappuccino.jpg">Blend - RM9</option>
+                    </select>
+                    <br>
+                    <input type="number" id="cappuccinoQty" min="1" value="1">
+                    <button onclick="addWithOption('Cappuccino','cappuccinoType','cappuccinoQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="mochaImg" src="hotmocha.jpg" alt="Mocha">
+                    <h3>Mocha</h3>
+                    <p>Espresso blended with chocolate and milk.</p>
+                    <select id="mochaType" onchange="changeImage(this, 'mochaImg')">
+                        <option value="8.5" data-type="Hot" data-img="hotmocha.jpg">Hot - RM8.50</option>
+                        <option value="9.5" data-type="Cold" data-img="coldmocha.jpg">Cold - RM9.50</option>
+                        <option value="10" data-type="Blend" data-img="blendmocha.jpg">Blend - RM10</option>
+                    </select>
+                    <br>
+                    <input type="number" id="mochaQty" min="1" value="1">
+                    <button onclick="addWithOption('Mocha','mochaType','mochaQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="whitemochaImg" src="hotwhitemocha.jpg" alt="White Mocha">
+                    <h3>White Mocha</h3>
+                    <p>Espresso with sweet white chocolate and milk.</p>
+                    <select id="whitemochaType" onchange="changeImage(this, 'whitemochaImg')">
+                        <option value="8.5" data-type="Hot" data-img="hotwhitemocha.jpg">Hot - RM8.50</option>
+                        <option value="9.5" data-type="Cold" data-img="coldwhitemocha.jpg">Cold - RM9.50</option>
+                        <option value="10" data-type="Blend" data-img="blendwhitemocha.jpg">Blend - RM10</option>
+                    </select>
+                    <br>
+                    <input type="number" id="whitemochaQty" min="1" value="1">
+                    <button onclick="addWithOption('White Mocha','whitemochaType','whitemochaQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="caramelImg" src="hotcaramel.jpg" alt="Caramel Macchiato">
+                    <h3>Caramel Macchiato</h3>
+                    <p>Espresso and milk with a sweet caramel finish.</p>
+                    <select id="caramelmacchiatoType" onchange="changeImage(this, 'caramelImg')">
+                        <option value="9.5" data-type="Hot" data-img="hotcaramel.jpg">Hot - RM9.50</option>
+                        <option value="10" data-type="Cold" data-img="coldcaramel.jpg">Cold - RM10</option>
+                        <option value="11" data-type="Blend" data-img="blendcaramel.jpg">Blend - RM11</option>
+                    </select>
+                    <br>
+                    <input type="number" id="caramelmacchiatoQty" min="1" value="1">
+                    <button onclick="addWithOption('Caramel Macchiato','caramelmacchiatoType','caramelmacchiatoQty')">Add</button>
+                </div>
+            </div>
+
+            <h2>Non - Caffeinated</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img id="belgianImg" src="hotbelgian.jpg" alt="Belgian Choc">
+                    <h3>Belgian Choc</h3>
+                    <p>Smooth, rich chocolate drink.</p>
+                    <select id="belgianchocType" onchange="changeImage(this, 'belgianImg')">
+                        <option value="7" data-type="Hot" data-img="hotbelgian.jpg">Hot - RM7</option>
+                        <option value="8" data-type="Cold" data-img="coldbelgian.jpg">Cold - RM8</option>
+                        <option value="8.5" data-type="Blend" data-img="blendbelgian.jpg">Blend - RM8.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="belgianchocQty" min="1" value="1">
+                    <button onclick="addWithOption('Belgian Choc','belgianchocType','belgianchocQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="vanillaImg" src="hotvanilla.jpg" alt="Vanilla">
+                    <h3>Vanilla</h3>
+                    <p>Creamy milk with sweet vanilla flavour.</p>
+                    <select id="vanillaType" onchange="changeImage(this, 'vanillaImg')">
+                        <option value="7" data-type="Hot" data-img="hotvanilla.jpg">Hot - RM7</option>
+                        <option value="8" data-type="Cold" data-img="coldvanilla.jpg">Cold - RM8</option>
+                        <option value="8.5" data-type="Blend" data-img="blendvanilla.jpg">Blend - RM8.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="vanillaQty" min="1" value="1">
+                    <button onclick="addWithOption('Vanilla','vanillaType','vanillaQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="motchagreenteaImg" src="hotmatchagreentea.jpg" alt="Matcha Green Tea">
+                    <h3>Matcha Green Tea</h3>
+                    <p>Earthy Japanese green tea with creamy milk.</p>
+                    <select id="matchagreenteaType" onchange="changeImage(this, 'motchagreenteaImg')">
+                        <option value="7" data-type="Hot" data-img="hotmatchagreentea.jpg">Hot - RM7</option>
+                        <option value="8" data-type="Cold" data-img="coldmatchagreentea.jpg">Cold - RM8</option>
+                        <option value="8.5" data-type="Blend" data-img="blendmotchagreentea.jpg">Blend - RM8.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="matchagreenteaQty" min="1" value="1">
+                    <button onclick="addWithOption('Matcha Green Tea','matchagreenteaType','matchagreenteaQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="purplesweetpotatoImg" src="hotpurple.jpg" alt="Purple sweet Potato">
+                    <h3>Purple sweet Potato</h3>
+                    <p>Sweet, creamy and naturally purple.</p>
+                    <select id="purplesweetpotatoType" onchange="changeImage(this, 'purplesweetpotatoImg')">
+                        <option value="7" data-type="Hot" data-img="hotpurple.jpg">Hot - RM7</option>
+                        <option value="8" data-type="Cold" data-img="coldpurple.jpg">Cold - RM8</option>
+                        <option value="8.5" data-type="Blend" data-img="blendpurple.jpg">Blend - RM8.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="purplesweetpotatoQty" min="1" value="1">
+                    <button onclick="addWithOption('Purple sweet Potato','purplesweetpotatoType','purplesweetpotatoQty')">Add</button>
+                </div>
+            </div>
+
+            <h2>Tea</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img id="lemonteaImg" src="hotlemontea.jpg" alt="Lemon Tea">
+                    <h3>Lemon Tea</h3>
+                    <p>Black tea with a fresh squeeze of lemon.</p>
+                    <select id="lemonteaType" onchange="changeImage(this, 'lemonteaImg')">
+                        <option value="6" data-type="Hot" data-img="hotlemontea.jpg">Hot - RM6</option>
+                        <option value="6.5" data-type="Cold" data-img="coldlemontea.jpg">Cold - RM6.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="lemonteaQty" min="1" value="1">
+                    <button onclick="addWithOption('Lemon Tea','lemonteaType','lemonteaQty')">Add</button>
+                </div>
+                    <div class="menu-item">
+                    <img id="teaImg" src="hottea.jpg" alt="Iced Tea">
+                    <h3>Tea</h3>
+                    <p>Classic black tea, hot or cold.</p>
+                    <select id="teaType" onchange="changeImage(this, 'teaImg')">
+                        <option value="4" data-type="Hot" data-img="hottea.jpg">Hot - RM4</option>
+                        <option value="4.5" data-type="Cold" data-img="coldtea.jpg">Cold - RM4.50</option>
+                    </select>
+                    <br>
+                    <input type="number" id="teaQty" min="1" value="1">
+                    <button onclick="addWithOption('Tea','teaType','teaQty')">Add</button>
+                </div>
+            </div>
+
+            <h2>Milkshake</h2>
+            <div class="menu-grid single">
+                <div class="menu-item">
+                    <img id="milkshakeImg" src="milkshakebelgian.jpg" alt="Milkshake">
+                    <h3>Milkshake</h3>
+                    <p>Thick, creamy shake in your favourite flavour.</p>
+                    <select id="milkshakeType" onchange="changeImage(this, 'milkshakeImg')">
+                        <option value="9" data-type="Cold" data-img="milkshakebelgian.jpg">Belgian Choc - RM9</option>
+                        <option value="9" data-type="Cold" data-img="milkshakestrawberry.jpg">Strawberry - RM9</option>
+                        <option value="9" data-type="Cold" data-img="milkshakevanilla.jpg">Vanilla - RM9</option>
+                        <option value="9" data-type="Cold" data-img="milkshakemango.jpg">Mango - RM9</option>
+                        <option value="9" data-type="Cold" data-img="milkshakegreentea.jpg">Matcha Green Tea - RM9</option>
+                        <option value="9" data-type="Cold" data-img="milkshakeblackcurrant.jpg">Black Currant - RM9</option>
+                        <option value="9" data-type="Cold" data-img="milkshakepurple.jpg">Purple Sweet Potato - RM9</option>
+                    </select>
+                    <br>
+                    <input type="number" id="milkshakeQty" min="1" value="1">
+                    <button onclick="addWithOption('Milkshake','milkshakeType','milkshakeQty')">Add</button>
+                </div>
+            </div>
+
+            <h2>Fruity</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="fruitsmoothie.jpg" alt="Fruit Smoothie">
+                    <h3>Fruit Smoothie</h3>
+                    <p>Fresh fruit blended into a cool, light drink.</p>
+                    <p><strong>RM5</strong></p>
+                    <input type="number" id="fruitsmoothieQty" min="1" value="1">
+                    <button onclick="addToCart('Fruit Smoothie',5,document.getElementById('fruitsmoothieQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="fruityogurt.jpg" alt="Fruit Yogurt">
+                    <h3>Fruit Yogurt</h3>
+                    <p>Creamy yogurt blended with fruit.</p>
+                    <p><strong>RM6.50</strong></p>
+                    <input type="number" id="fruityogurtQty" min="1" value="1">
+                    <button onclick="addToCart('Fruit Yogurt',6.5,document.getElementById('fruityogurtQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="fruitsoda.jpg" alt="Sparking Soda">
+                    <h3>Sparking Soda</h3>
+                    <p>Fizzy soda with a fruity twist.</p>
+                    <p><strong>RM6.50</strong></p>
+                    <input type="number" id="sparkingsodaQty" min="1" value="1">
+                    <button onclick="addToCart('Sparking Soda',6.5,document.getElementById('sparkingsodaQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="fruitmilkshakeImg" src="fruitmilkshakestrawberry.jpg" alt="Fruit Milkshake">
+                    <h3>Fruit Milkshake</h3>
+                    <p>Creamy milkshake blended with real fruit.</p>
+                    <select id="fruitmilkshakeType" onchange="changeImage(this, 'fruitmilkshakeImg')">
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakestrawberry.jpg">Strawberry - RM9</option>
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakemango.jpg">Mango - RM9</option>
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakeblackcurrant.jpg">Black Currant - RM9</option>
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakekiwi.jpg">Kiwi - RM9</option>
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakeorange.jpg">Orange RM9</option>
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakepinkguara.jpg">Pink Guara - RM9</option>
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakesoursop.jpg">Soursop - RM9</option>
+                        <option value="9" data-type="Cold" data-img="fruitmilkshakelemon.jpg">Lemon - RM9</option>
+                    </select>
+                    <br>
+                    <input type="number" id="fruitmilkshakeQty" min="1" value="1">
+                    <button onclick="addWithOption('Milkshake','fruitmilkshakeType','fruitmilkshakeQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="fizzymojitoImg" src="mojitocucumber.jpg" alt="Fizzy Mojito Series">
+                    <h3>Fizzy Mojito Series</h3>
+                    <p>Sparkling, refreshing mocktail with a minty kick.</p>
+                    <select id="fizzymojitoseriesType" onchange="changeImage(this, 'fizzymojitoImg')">
+                        <option value="6.9" data-type="Cold" data-img="mojitocucumber.jpg">Cucumbery - RM6.9</option>
+                        <option value="6.9" data-type="Cold" data-img="mojitogreenapple.jpg">Greenapple - RM6.9</option>
+                        <option value="6.9" data-type="Cold" data-img="mojitomint.jpg">Mint - RM6.9</option>
+                    </select>
+                    <br>
+                    <input type="number" id="fizzymojitoseriesQty" min="1" value="1">
+                    <button onclick="addWithOption('Fizzy Mojito Series','fizzymojitoseriesType','fizzymojitoseriesQty')">Add</button>
+                </div>
+            </div>
+
+            <h2>Food</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img src="mushroomsoup.jpg" alt="Mushroom Soup">
+                    <h3>Mushroom Soup</h3>
+                    <p>Warm, creamy soup with mushrooms.</p>
+                    <p><strong>RM11.90</strong></p>
+                    <input type="number" id="mushroomsoupQty" min="1" value="1">
+                    <button onclick="addToCart('Mushroom Soup',11.9,document.getElementById('mushroomsoupQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="chcickenporridge.jpg" alt="Chicken Porridge">
+                    <h3>Chicken Porridge</h3>
+                    <p>Soft rice porridge with tender chicken.</p>
+                    <p><strong>RM6.50</strong></p>
+                    <input type="number" id="chickenporridgeQty" min="1" value="1">
+                    <button onclick="addToCart('Chicken Porridge',6.5,document.getElementById('chickenporridgeQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="shaghetti carbonara.jpg" alt="Spaghetti Carbonara">
+                    <h3>Spaghetti Carbonara</h3>
+                    <p>Spaghetti in a creamy sauce with savoury toppings.</p>
+                    <p><strong>RM10.90</strong></p>
+                    <input type="number" id="spaghetticarbonaraQty" min="1" value="1">
+                    <button onclick="addToCart('Spaghetti Carbonara',10.9,document.getElementById('spaghetticarbonaraQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="Spaghetti_Bolognaise.jpg" alt="Spaghetti Bolognese">
+                    <h3>Spaghetti Bolognese</h3>
+                    <p>Spaghetti with rich tomato and meat sauce.</p>
+                    <p><strong>RM10.90</strong></p>
+                    <input type="number" id="spaghettibologneseQty" min="1" value="1">
+                    <button onclick="addToCart('Spaghetti Bolognese',10.9,document.getElementById('spaghettibologneseQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="Spaghetti aglio olio.jpg" alt="Spaghetti Aglio Olio">
+                    <h3>Spaghetti Aglio Olio</h3>
+                    <p>Spaghetti tossed in garlic and olive oil.</p>
+                    <p><strong>RM12.90</strong></p>
+                    <input type="number" id="spaghettiaglioolioQty" min="1" value="1">
+                    <button onclick="addToCart('Spaghetti Aglio Olio',12.9,document.getElementById('spaghettiaglioolioQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="Nasi Lemak Aroma Pandan.jpg" alt="Nasi Lemak Pandan Ayam">
+                    <h3>Nasi Lemak Pandan Ayam</h3>
+                    <p>Fragrant coconut rice with pandan chicken.</p>
+                    <p><strong>RM13.90</strong></p>
+                    <input type="number" id="nasilemakpandanayamQty" min="1" value="1">
+                    <button onclick="addToCart('Nasi Lemak Pandan Ayam',13.9,document.getElementById('nasilemakpandanayamQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="buttermilk chicken.jpg" alt="Buttermilk Chicken With Rice">
+                    <h3>Buttermilk Chicken With Rice</h3>
+                    <p>Crispy buttermilk fried chicken served with rice.</p>
+                    <p><strong>RM13.90</strong></p>
+                    <input type="number" id="buttermilkchickenwithriceQty" min="1" value="1">
+                    <button onclick="addToCart('Buttermilk Chicken With Rice',13.9,document.getElementById('buttermilkchickenwithriceQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="Black Pepper Chicken.jpg" alt="Blackpepper Chicken With Rice">
+                    <h3>Blackpepper Chicken With Rice</h3>
+                    <p>Chicken in spicy black pepper sauce with rice.</p>
+                    <p><strong>RM13.90</strong></p>
+                    <input type="number" id="blackpepperchickenwithriceQty" min="1" value="1">
+                    <button onclick="addToCart('Blackpepper Chicken With Rice',13.9,document.getElementById('blackpepperchickenwithriceQty').value)">Add</button>
+                </div>
+            </div>
+
+            <h2>Dessert</h2>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <img id="macaronImg" src="Blueberry Macarons.jpg" alt="Macaron">
+                    <h3>Macaron</h3>
+                    <p>Light, sweet French cookie in many flavours.</p>
+                    <select id="macaronType" onchange="changeImage(this, 'macaronImg')">
+                        <option value="3.7" data-type="Blueberry" data-img="Blueberry Macarons.jpg">Blueberry Macaron - RM3.70</option>
+                        <option value="3.7" data-type="Lemon" data-img="Lemon Macarons.jpg">Lemon Macaron - RM3.70</option>
+                        <option value="3.7" data-type="Chocolate" data-img="Strawberry Macaron.jpg">Strawberry Macaron - RM3.70</option>
+                        <option value="3.7" data-type="Yam" data-img="chocolate macaron.jpg">Chocolate Macaron - RM3.70</option>
+                        <option value="3.7" data-type="Gianduja" data-img="yam macaron.jpg">Yam Macaron - RM3.70</option>
+                        <option value="3.7" data-type="Strawberry" data-img="gianduja macaron.jpg">Gianduja Macaron - RM3.70</option>
+                        <option value="3.7" data-type="Peanut" data-img="peanut macaron.jpg">Peanut Macaron - RM3.70</option>
+                    </select>
+                    <br>
+                    <input type="number" id="macaronQty" min="1" value="1">
+                    <button onclick="addWithOption('Macaron','macaronType','macaronQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="croissantImg" src="pandan ribbon Croissant.jpg" alt="Croissant">
+                    <h3>Croissant</h3>
+                    <p>Buttery, flaky pastry with a sweet ribbon filling.</p>
+                    <select id="croissantType" onchange="changeImage(this, 'croissantImg')">
+                        <option value="8.90" data-type="Pandan Ribbon" data-img="pandan ribbon Croissant.jpg">Pandan Ribbon Croissant - RM8.90</option>
+                        <option value="8.90" data-type="Hazelnut Ribbon" data-img="hazelnut ribbon croissant.jpg">Hazelnut Ribbon Croissant - RM8.90</option>
+                    </select>
+                    <br>
+                    <input type="number" id="croissantQty" min="1" value="1">
+                    <button onclick="addWithOption('Croissant','croissantType','croissantQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="muffin.jpg" alt="Muffin">
+                    <h3>Muffin</h3>
+                    <p>Soft, sweet and freshly baked.</p>
+                    <p><strong>RM7</strong></p>
+                    <input type="number" id="muffinQty" min="1" value="1">
+                    <button onclick="addToCart('Muffin',7,document.getElementById('muffinQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img id="donutImg" src="donut strawberry.jpg" alt="Donut">
+                    <h3>Donut</h3>
+                    <p>Fluffy donut with a sweet glaze.</p>
+                    <select id="donutType" onchange="changeImage(this, 'donutImg')">
+                        <option value="6.9" data-type="Strawberry" data-img="donut strawberry.jpg">Strawberry Donut - RM6.90</option>
+                        <option value="6.9" data-type="Chocolate" data-img="donut chocolate.jpg">Chocolate Donut - RM6.90</option>
+                    </select>
+                    <br>
+                    <input type="number" id="donutQty" min="1" value="1">
+                    <button onclick="addWithOption('Donut','donutType','donutQty')">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="sousage puff.jpg" alt="Sousage Puff">
+                    <h3>Sousage Puff</h3>
+                    <p>Flaky pastry filled with savoury sausage.</p>
+                    <p><strong>RM7.50</strong></p>
+                    <input type="number" id="sousagepuffQty" min="1" value="1">
+                    <button onclick="addToCart('Sousage Puff',7.5,document.getElementById('sousagepuffQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="black pepper chicken danish.jpg" alt="Black Pepper Chicken Danish">
+                    <h3>Black Pepper Chicken Danish</h3>
+                    <p>Soft pastry with peppery chicken filling.</p>
+                    <p><strong>RM6.90</strong></p>
+                    <input type="number" id="blackpepperchickendanishQty" min="1" value="1">
+                    <button onclick="addToCart('Black Pepper Chicken Danish',6.9,document.getElementById('blackpepperchickendanishQty').value)">Add</button>
+                </div>
+                <div class="menu-item">
+                    <img src="large passion fruit crofill.jpg" alt="Large Passion Fruit Crofill">
+                    <h3>Large Passion Fruit Crofill</h3>
+                    <p>Crisp croissant filled with tangy passion fruit cream.</p>
+                    <p><strong>RM8.90</strong></p>
+                    <input type="number" id="largepassionfruitcrofillQty" min="1" value="1">
+                    <button onclick="addToCart('Large Passion Fruit Crofill',8.9,document.getElementById('largepassionfruitcrofillQty').value)">Add</button>
+                </div>
+            </div>
+            <div class="glass-card cart-card">
+                <h2>Your Cart</h2>
+                <div id="cartSummary"></div>
+                <button class="signin-btn" onclick="goToOrder()">Proceed to Checkout</button>
+                <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+            </div>
+        </div>
+        <script>
+            let cart = [];
+
+            function addWithOption(name, selectId, qtyId) {
+                const sel = document.getElementById(selectId);
+                const opt = sel.options[sel.selectedIndex];
+                addToCart(name + " (" + opt.dataset.type + ")", parseFloat(sel.value), document.getElementById(qtyId).value);
+            }
+
+            function changeImage(select, imgId) {
+                const opt = select.options[select.selectedIndex];
+                document.getElementById(imgId).src = opt.dataset.img;
+            }
+
+            function addToCart(name, price, qty) {
+            qty = parseInt(qty) || 1;
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                cart.push({ name, price, qty });
+            }
+            updateCart();
+            }
+
+            function changeQty(index, delta) {
+                cart[index].qty += delta;
+                if (cart[index].qty < 1) {
+                    cart.splice(index, 1);
+                }
+                updateCart();
+            }
+
+            function removeItem(index) {
+                cart.splice(index, 1);
+                updateCart();
+            }
+
+            function clearCart() {
+                cart = [];
+                updateCart();
+            }
+
+            function updateCart() {
+                const summary = document.getElementById("cartSummary");
+                if (cart.length === 0) {
+                    summary.innerHTML = '<p class="cart-empty">Your cart is empty. Add something tasty!</p>';
+                    return;
+                }
+
+                let html = "";
+                let total = 0;
+                cart.forEach((item, i) => {
+                    const itemTotal = item.price * item.qty;
+                    total += itemTotal;
+                    html += `
+                        <div class="cart-row">
+                            <span class="cart-name">${item.name}</span>
+                            <div class="qty-control">
+                                <button class="qty-btn" onclick="changeQty(${i}, -1)">&minus;</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+                            </div>
+                            <span class="cart-price">RM${itemTotal.toFixed(2)}</span>
+                            <button class="remove-btn" onclick="removeItem(${i})" title="Remove">&#x2715;</button>
+                        </div>`;
+                });
+                html += `<div class="order-total">Total: RM${total.toFixed(2)}</div>`;
+                summary.innerHTML = html;
+            }
+
+            function goToOrder() {
+                if (cart.length === 0) {
+                    alert("Your cart is empty. Please add an item first.");
+                    return;
+                }
+                const items = encodeURIComponent(JSON.stringify(cart));
+                const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+                window.location.href = `order.html?items=${items}&total=RM${total}`;
+            }
+
+            updateCart();
+        </script>
+    </body>
+</html>

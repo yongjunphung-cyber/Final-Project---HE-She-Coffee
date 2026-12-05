@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Local Cafe</title>
+        <link rel="stylesheet" href="style.css">
+        <style>
+            h1 {color: white;}
+            body {background-image: url(Homepage.jpeg);}
+            h2 {color: white;}
+            p {color: white;}
+
+            /* ---------- Info section ---------- */
+            .info-section {
+                max-width: 900px;
+                margin: 40px auto 20px;
+                padding: 0 20px;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+                text-align: left;
+            }
+            .info-section .glass-card {
+                max-width: none;
+                margin: 0;
+            }
+            .info-section .glass-card.full {
+                grid-column: 1 / -1;
+            }
+            .info-section h2 {
+                text-align: center;
+                margin: 0 0 18px;
+            }
+
+            /* Opening hours */
+            .hours-row {
+                display: flex;
+                justify-content: space-between;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+                font-size: 15px;
+            }
+            .hours-row:last-child { border-bottom: none; }
+            .hours-row.closed span:last-child { color: #ff8a80; }
+            .hours-row.today {
+                background: rgba(255, 152, 0, 0.25);
+                border-radius: 10px;
+                padding-left: 10px;
+                padding-right: 10px;
+                font-weight: bold;
+            }
+
+            /* Location */
+            .location p { font-size: 15px; line-height: 1.6; margin-bottom: 12px; }
+            .location .small { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+
+            /* About */
+            .about-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px 30px;
+            }
+            .about-group h3 {
+                margin: 0 0 8px;
+                font-size: 15px;
+                color: #ffb74d;
+            }
+            .about-group ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .about-group li {
+                font-size: 14px;
+                padding: 3px 0;
+                color: white;
+            }
+            .about-group li::before {
+                content: "\2713";
+                margin-right: 8px;
+                color: #81c784;
+                font-weight: bold;
+            }
+
+            @media (max-width: 700px) {
+                .info-section { grid-template-columns: 1fr; }
+            }
+            .order-btn {
+                position: relative;
+                z-index: 0;
+                overflow: hidden;
+                display: inline-block;
+                margin: 20px 0;
+                padding: 14px 44px;
+                color: white;
+                text-decoration: none;
+                font-size: 16px;
+                background: rgba(255, 255, 255, 0.1);
+                border: 0.5px solid #ccc;
+                border-radius: 60px;
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+
+            .order-btn::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                border-radius: 60px;
+                background: linear-gradient(135deg, #ff9800, #ff5722);
+                opacity: 0;
+                transition: opacity 0.4s ease;
+            }
+
+            .order-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 0 20px rgba(255, 152, 0, 0.6);
+            }
+
+            .order-btn:hover::before {
+                opacity: 1;
+            }
+
+            .info-section {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .info-section .glass-card {
+                min-width: 0;
+                box-sizing: border-box;
+                overflow-wrap: anywhere;
+            }
+
+            @media (max-width: 700px) {
+                .info-section {
+                    grid-template-columns: minmax(0, 1fr);
+                    padding: 0 14px;
+                }
+                .info-section .glass-card {
+                    padding: 24px 18px;
+                }
+                .hours-row {
+                    gap: 12px;
+                    font-size: 14px;
+                }
+                .hours-row span:last-child {
+                    text-align: right;
+                }
+                .about-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 18px;
+                }
+            }
+            .info-section .location .map-card {
+                margin: 16px 0 0;
+                padding: 0;
+                background: none;
+                border: none;
+                box-shadow: none;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+            }
+
+            .info-section .location .map-card h2 {
+                font-size: 18px;
+                margin: 0 0 10px;
+            }
+
+            .info-section .location iframe {
+                display: block;
+                width: 100%;
+                height: 250px;
+                border: 0;
+                border-radius: 16px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+        <h1>Welcome to He and She Coffee @ UTHM</h1>
+            <nav class="navbar">
+                <ul class="active-1">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="order.html">Order</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li class="indicator"></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="container">
+            <h2>Today's Specials</h2>
+            <img src="hotlatte.jpg" alt="Coffee" width="250">
+            <p>Hot Latte - RM8</p>
+        </div>
+        <a href="menu.html" class="order-btn">Order Now</a>
+
+        <div class="info-section">
+            <!-- Opening hours -->
+            <div class="glass-card">
+                <h2>Opening Hours</h2>
+                <div id="hours">
+                    <div class="hours-row closed" data-day="6"><span>Saturday</span><span>Closed</span></div>
+                    <div class="hours-row closed" data-day="0"><span>Sunday</span><span>Closed</span></div>
+                    <div class="hours-row" data-day="1"><span>Monday</span><span>8:30 am - 6 pm</span></div>
+                    <div class="hours-row" data-day="2"><span>Tuesday</span><span>8:30 am - 6 pm</span></div>
+                    <div class="hours-row" data-day="3"><span>Wednesday</span><span>8:30 am - 6 pm</span></div>
+                    <div class="hours-row" data-day="4"><span>Thursday</span><span>8:30 am - 6 pm</span></div>
+                    <div class="hours-row" data-day="5"><span>Friday</span><span>8:30 am - 4:30 pm</span></div>
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="glass-card location">
+                <h2>Location</h2>
+                <p>&#x1F4CD; Universiti Tun Hussein Onn, 86400 Parit Raja, Johor</p>
+                <p class="small">Located in: Tun Hussein Onn University of Malaysia</p>
+                <div class="glass-card map-card">
+                    <h2>Find Us</h2>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7975.4631389924325!2d103.07427313918954!3d1.853170165784863!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31d05fed885005b7%3A0xbb48ab49f8a45993!2sHe%20and%20She%20Coffee%20%40%20UTHM!5e0!3m2!1sen!2smy!4v1791626482616!5m2!1szh-CN!2smy" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="glass-card full">
+                <h2>About Us</h2>
+                <div class="about-grid">
+                    <div class="about-group">
+                        <h3>Service options</h3>
+                        <ul><li>Takeaway</li><li>Dine-in</li></ul>
+                    </div>
+                    <div class="about-group">
+                        <h3>Highlights</h3>
+                        <ul><li>Great coffee</li><li>Great tea selection</li></ul>
+                    </div>
+                    <div class="about-group">
+                        <h3>Offerings</h3>
+                        <ul><li>Coffee</li><li>Small plates</li></ul>
+                    </div>
+                    <div class="about-group">
+                        <h3>Atmosphere</h3>
+                        <ul><li>Casual</li><li>Cosy</li></ul>
+                    </div>
+                    <div class="about-group">
+                        <h3>Crowd</h3>
+                        <ul><li>Groups</li></ul>
+                    </div>
+                    <div class="about-group">
+                        <h3>Payments</h3>
+                        <ul><li>Debit cards</li><li>NFC mobile payments</li></ul>
+                    </div>
+                    <div class="about-group">
+                        <h3>Children</h3>
+                        <ul><li>Good for kids</li></ul>
+                    </div>
+                    <div class="about-group">
+                        <h3>Parking</h3>
+                        <ul><li>Free of charge street parking</li><li>Free parking lot</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p>Enjoy our cozy vibe at Universiti Tun Hussein Onn, Parit Raja, Johor.</p>
+
+        <script>
+            // Highlight today's opening hours
+            const today = new Date().getDay();
+            const row = document.querySelector('#hours .hours-row[data-day="' + today + '"]');
+            if (row) row.classList.add("today");
+        </script>
+    </body>
+</html>
